@@ -23,6 +23,32 @@ const Booking = (() => {
 
     function init() {
 
+    // TEMPORARY DIAGNOSTIC
+    const debugElement = document.createElement("div");
+
+    debugElement.id = "bookingInitDiagnostic";
+    debugElement.textContent = "DEBUG: Booking.init() EXECUTED";
+
+    debugElement.style.cssText = `
+        display: block;
+        padding: 8px;
+        margin: 8px 0;
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #28a745;
+        border-radius: 6px;
+        font-size: 12px;
+        text-align: center;
+    `;
+
+    document.getElementById("phone")?.insertAdjacentElement(
+        "afterend",
+        debugElement
+    );
+
+    // TEMPORARY DIAGNOSTIC END
+
+
     console.log("[Telegram] Booking.init() started");
 
         form = document.getElementById("form");
