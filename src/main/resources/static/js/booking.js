@@ -24,7 +24,7 @@ const Booking = (() => {
     function init() {
 
     // TEMPORARY DIAGNOSTIC
-    const debugElement = document.createElement("div");
+   /* const debugElement = document.createElement("div");
 
     debugElement.id = "bookingInitDiagnostic";
     debugElement.textContent = "DEBUG: Booking.init() EXECUTED";
@@ -45,7 +45,7 @@ const Booking = (() => {
         "afterend",
         debugElement
     );
-
+    */
     // TEMPORARY DIAGNOSTIC END
 
 
