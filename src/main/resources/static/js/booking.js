@@ -403,7 +403,7 @@ const Booking = (() => {
 
     async function checkTelegramAvailability(phone) {
 
-    console.log("Telegram check started:", phone);
+        console.log("[Telegram] Availability check started:", phone);
 
         if (!Utils.validPhone(phone)) {
             hideTelegramButton();
@@ -411,28 +411,41 @@ const Booking = (() => {
         }
 
         try {
-            const response = await fetch(
-                "/api/sms/is-verified?phone=" + encodeURIComponent(phone)
-            );
+            // 1. Check SMS verification
+            const verificationResponse = await fetch( "/api/sms/is-verified?phone=" + encodeURIComponent(phone) );
 
-            if (!response.ok) {
+            if (!verificationResponse.ok) {
                 hideTelegramButton();
                 return;
             }
 
-            const verified = await response.json();
+            const verified = await verificationResponse.json();
 
-            console.log("Phone verification result:", verified);
-            console.log("[Telegram] Verification result:", verified);
-
-            if (verified) {
-                showTelegramButton(phone);
-            } else {
+            if (!verified) {
                 hideTelegramButton();
+                return;
+            }
+
+            // 2. Check whether Telegram is already linked
+            const telegramResponse = await fetch( "/api/telegram/is-linked?phone=" + encodeURIComponent(phone));
+
+            if (!telegramResponse.ok) {
+                hideTelegramButton();
+                return;
+            }
+
+            const telegramLinked = await telegramResponse.json();
+            console.log("[Telegram] Already linked:", telegramLinked);
+
+            // 3. Show button only if Telegram is NOT linked
+            if (telegramLinked) {
+                hideTelegramButton();
+            } else {
+                showTelegramButton(phone);
             }
 
         } catch (e) {
-            console.error("Telegram availability check failed:", e);
+            console.error("[Telegram] Availability check failed:", e);
             hideTelegramButton();
         }
     }

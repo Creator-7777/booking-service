@@ -70,7 +70,8 @@ public class SecurityConfig {
                                 "/api/services",
                                 "/api/services/**",
                                 "/api/sms/is-verified",
-                                "/api/customers/verified"
+                                "/api/customers/verified",
+                                "/api/telegram/is-linked"
                         ).permitAll()
 
                         // Existing public booking operations for POST APIs
@@ -154,7 +155,9 @@ public class SecurityConfig {
                         PathPatternRequestMatcher.withDefaults()
                                 .matcher(HttpMethod.GET, "/api/sms/is-verified"),
                         PathPatternRequestMatcher.withDefaults()
-                                .matcher(HttpMethod.GET, "/api/customers/verified")
+                                .matcher(HttpMethod.GET, "/api/customers/verified"),
+                        PathPatternRequestMatcher.withDefaults()
+                                .matcher(HttpMethod.GET,  "/api/telegram/is-linked")
                 )
         );
 

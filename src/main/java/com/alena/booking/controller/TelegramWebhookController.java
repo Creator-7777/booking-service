@@ -69,6 +69,13 @@ public class TelegramWebhookController {
         return ResponseEntity.ok().build();
     }
 
+    @GetMapping("/is-linked")
+    public ResponseEntity<Boolean> isTelegramLinked(@RequestParam String phone) {
+        return ResponseEntity.ok(
+                telegramLinkService.isTelegramLinked(phone)
+        );
+    }
+
     private boolean isValidSecret(String receivedSecret) {
 
         if (receivedSecret == null || webhookSecret == null || webhookSecret.isBlank()) {

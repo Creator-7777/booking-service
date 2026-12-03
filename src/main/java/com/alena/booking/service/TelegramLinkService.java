@@ -128,4 +128,16 @@ public class TelegramLinkService {
         log.info("Telegram successfully linked to verified customer");
         return true;
     }
+
+    @Transactional(readOnly = true)
+    public boolean isTelegramLinked(String phone) {
+
+        if (phone == null || phone.isBlank()) {
+            return false;
+        }
+
+        return customerRepository.findByPhone(phone)
+                .map(customer -> Boolean.TRUE.equals(customer.getTelegramEnabled()) && customer.getTelegramChatId() != null)
+                .orElse(false);
+    }
 }
