@@ -19,17 +19,15 @@ public class Appointment {
     private Long id;
 
     private String customerName;
-
     private String phone;
 
     @Column(columnDefinition = "TEXT")
     private String services;
-
     private LocalDate appointmentDate;
-
     private String appointmentTime;
-
     private LocalDateTime createdAt;
 
+    @Column(name = "reminder_sent_at")
+    private LocalDateTime reminderSentAt;
 
 }

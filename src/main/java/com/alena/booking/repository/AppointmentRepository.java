@@ -20,8 +20,8 @@ public interface AppointmentRepository
 
     boolean existsByAppointmentDateAndAppointmentTime(LocalDate appointmentDate, String appointmentTime);
 
-    Optional<Appointment> findByPhoneAndAppointmentDateAndAppointmentTime(String phone, LocalDate appointmentDate, String appointmentTime
+    Optional<Appointment> findByPhoneAndAppointmentDateAndAppointmentTime(String phone, LocalDate appointmentDate, String appointmentTime);
 
-    );
+    List<Appointment> findByAppointmentDateAndReminderSentAtIsNull(LocalDate appointmentDate);
 
 }

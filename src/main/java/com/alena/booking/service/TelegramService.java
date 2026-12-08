@@ -28,7 +28,7 @@ public class TelegramService {
 
     private final WebClient webClient = WebClient.create();
 
-    private void send(String targetChatId, String text) {
+    private boolean send(String targetChatId, String text) {
 
         Map<String, Object> body = new HashMap<>();
                body.put("chat_id", targetChatId);
@@ -42,6 +42,7 @@ public class TelegramService {
                 .bodyToMono(String.class)
                 .block();
 
+        return true;
 
     }
 
@@ -101,18 +102,21 @@ public class TelegramService {
     /**
      * Send a private message to a customer.
      */
-    public void sendCustomerMessage(Long customerChatId, String message) {
+    public boolean sendCustomerMessage(Long customerChatId, String message) {
 
         if (customerChatId == null) {
-            log.debug("Customer Telegram chat ID is missing");
-            return;
+            log.warn("Customer Telegram chat ID is missing");
+            return false;
         }
 
         try {
-            send(customerChatId.toString(), message);
+            boolean sent = send(customerChatId.toString(), message);
             log.info("Private Telegram notification sent to the client");
+            return sent;
+
         } catch (Exception ex) {
             log.error("Failed to send private Telegram notification to the client", ex);
+            return false;
         }
     }
 
