@@ -45,7 +45,7 @@ public class SmsController {
 
     @GetMapping("/is-verified")
     public ResponseEntity<Boolean> isVerified( @RequestParam String phone) {
-        log.info("SMS is-verified endpoint called");
+        log.debug("SMS is-verified endpoint called");
         return ResponseEntity.ok(smsCodeStorage.isVerified(phone));
     }
 
