@@ -31,7 +31,7 @@ public class ReminderScheduler {
     private final VerifiedCustomerRepository customerRepository;
     private final TelegramService telegramService;
 
-    @Scheduled(fixedRate = 21_600_000)  // schedule each 6 hours
+    @Scheduled(fixedRate = 14_400_000)  // schedule each 4 hours
     public void sendAppointmentReminders() {
 
         LocalDateTime now = LocalDateTime.now(ZONE);
