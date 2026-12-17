@@ -11,7 +11,7 @@ public class GoogleSheetSyncScheduler {
 
     private final GoogleSheetSyncService syncService;
 
-    @Scheduled(fixedDelay = 86_400_000) // once per day
+    //@Scheduled(fixedDelay = 86_400_000) // once per day
     public void synchronize() {
         syncService.syncAll();
 
